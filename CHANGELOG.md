@@ -2,6 +2,10 @@
 
 Format: SemVer (MAJOR.MINOR.PATCH). Intrările mai vechi sunt copiate din README (secțiunea „History / Changelog”), neschimbate.
 
+## Nelansat
+
+- Nou: în fila Marte, „Sol de misiune Perseverance” (sol 0 = aterizarea din 18 feb. 2021, 20:55 UTC; schimbare la miezul nopții local mediu al craterului Jezero), calculat din MSD, cu actualizare live; text în 8 limbi; avertisment: poate diferi cu ±1 sol față de numărătoarea oficială (neverificat față de o sursă oficială); test nou `tests/sol-perseverance.test.mjs`. Versiunea aplicației nu s-a schimbat.
+
 ## 2.3.4 — 2026-11-19
 
 - `<meta charset>` este acum primul element din `<head>`, în primii 1024 de octeți, cum cere specificația HTML; înainte venea după eticheta lungă cu politica CSP (la ~1,3 KB de început), deci în afara ferestrei pe care browserele o citesc înainte de analiză (constatat de scanarea tuturor fișierelor HTML din depozite, 19 noiembrie 2026; nu s-a observat o afișare greșită în Chrome)

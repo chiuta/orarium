@@ -1,0 +1,23 @@
+// Sol de misiune Perseverance (fila Marte). Rulare: node tests/sol-perseverance.test.mjs
+import {createRequire} from 'module'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
+const require = createRequire(process.env.PW_ROOT || import.meta.url); const {chromium} = require('playwright');
+const APP = 'file://' + path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html');
+let pass = 0, fail = 0; const ok = (c, n, i) => { if (c) { pass++; console.log('  ok   ' + n); } else { fail++; console.log('  FAIL ' + n + (i === undefined ? '' : ' ' + JSON.stringify(i).slice(0, 300))); } };
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox']});
+const ctx = await browser.newContext({viewport: {width: 1280, height: 900}, locale: 'ro-RO'});
+const net = []; await ctx.route(/^https?:/, r => { net.push(r.request().url()); r.abort(); });
+const page = await ctx.newPage(), errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (/Content Security Policy|Refused to/i.test(m.text())) errs.push(m.text()); });
+await page.goto(APP + '#body=marte'); await page.waitForTimeout(1500);
+const L = Date.UTC(2021, 1, 18, 20, 55, 0), SOL = 88775.244 * 1000;
+const r = await page.evaluate(([L, SOL]) => ({s0: persSol(L), s1: persSol(L + 1 * SOL), s1000: persSol(L + 1000 * SOL), s500: persSol(L + 500.5 * SOL), pre: persSol(L - 2 * SOL)}), [L, SOL]);
+ok(r.s0 === 0, 'sol 0 la aterizare', r);
+ok(Math.abs(r.s1 - 1) <= 1 && r.s1 >= 0, 'după un sol marțian ≈ 1', r);
+ok(Math.abs(r.s1000 - 1000) <= 1, 'după 1000 de soluri ≈ 1000 (±1)', r);
+ok(Math.abs(r.s500 - 500) <= 1, 'după 500,5 soluri ≈ 500 (±1)', r);
+ok(r.pre < 0, 'înainte de aterizare < 0', r);
+const t = await page.textContent('#d-jzsol');
+ok(/^sol \d{4}$/.test(t), 'afișat în fila Marte: ' + t, t);
+const keys = await page.evaluate(() => { const k = Object.keys(DICT.en).find(x => x.includes('d-jzsol')); return k ? Object.keys(DICT).map(l => [l, !!DICT[l][k]]) : null; });
+ok(keys && keys.length === 7 && keys.every(x => x[1]), 'traduceri pentru cele 7 limbi neromâne', keys);
+ok(errs.length === 0 && net.length === 0, 'fără erori CSP / 0 cereri de rețea', [errs, net]);
+await browser.close(); console.log(`${pass} reușite, ${fail} eșuate`); process.exit(fail ? 1 : 0);
