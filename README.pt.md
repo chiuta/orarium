@@ -96,4 +96,4 @@ Versões anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).
+[Apache-2.0](LICENSE) © 2026 Alexandru-Ionuț Chiuță (Alexio).

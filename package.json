@@ -2,7 +2,7 @@
   "name": "orarium",
   "version": "2.3.4",
   "description": "ORARIUM — a single-file, offline app that defines time on the Moon, Mars and every body of the Solar System.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "Alexandru-Ionuț Chiuță (Alexio)",
   "private": true,
   "scripts": {
