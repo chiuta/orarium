@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "orarium",
   "name": "ORARIUM — Timpul pe toate lumile",
-  "version": "2.3.5",
-  "updated": "2026-11-30",
+  "version": "2.3.4",
+  "updated": "2026-11-19",
   "description": "Timpul pe Lună, Marte și toate corpurile Sistemului Solar: un etalon, două formule, patru ceasuri. Fișier unic, offline.",
   "egress": [],
   "permissions": [
@@ -20,8 +20,8 @@
     "orarium.lang",
     "orarium.ref"
   ],
-  "sizeBytes": 1353515,
-  "sha256": "7d8fb7a9de62d5e43af5254c6d3af8a934921993837fd26c16cfe384bd7b4b13",
+  "sizeBytes": 1344527,
+  "sha256": "f5f5c2ca00dd4900d69953e32c89c5650a1c7309916c734526fabe20b5f1ca5e",
   "csp": {
     "present": true,
     "directives": {
@@ -33,8 +33,7 @@
       "connect-src": "'none'",
       "base-uri": "'none'",
       "form-action": "'none'",
-      "manifest-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "manifest-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "'none'"

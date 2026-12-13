@@ -6145,6 +6145,8 @@ nav{position:sticky;top:0;z-index:5;background:#070b16ee;backdrop-filter:blur(8p
 nav .in{max-width:1100px;margin:auto;display:flex;gap:4px;padding:6px 10px;overflow-x:auto}
 nav button{flex:1;min-width:84px;background:none;border:0;color:var(--mut);padding:9px 10px;border-radius:10px;font:600 13px system-ui;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 nav button.on{background:var(--card2);color:var(--acc)}
+nav button:focus-visible,.card:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:active,.card:hover{transform:none}}
 main{max-width:1100px;margin:auto;padding:14px 12px 60px}
 .view{display:none}.view.on{display:block}
 .tl{color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px;white-space:nowrap}.tl:hover{border-color:var(--acc)}.tl.big{font-size:13.5px;padding:4px 12px}
@@ -6227,11 +6229,11 @@ input[type=range]{padding:0;accent-color:var(--acc2)}
 <header>
 <h1>ORARIUM</h1>
 <p>Timpul pe toate lumile — un etalon, două formule, patru ceasuri. Fișier unic, offline, fără urmărire.</p>
-<div class="refbar"><label for="lang-z">Limba</label><select id="lang-z"></select><button class="btn" id="lnk-copy" type="button" style="margin:0">🔗 Link unic</button></div>
+<div class="refbar"><label for="lang-z">Limba</label><select id="lang-z"></select><button class="btn" id="lnk-copy" type="button" aria-live="polite" style="margin:0">🔗 Link unic</button></div>
 <div id="tfix" class="note" hidden style="margin-top:8px"></div>
 <div class="refbar"><label for="ref-z">Ora Pământului de referință</label><select id="ref-z"></select><span id="ref-now" class="mut"></span></div>
 </header>
-<nav><div class="in" id="tabs">
+<nav><div class="in" id="tabs" role="tablist">
 <button data-v="acum" class="on">Acum</button>
 <button data-v="metoda">Metoda</button>
 <button data-v="conv">Convertor</button>
@@ -6962,7 +6964,7 @@ function saveAnchor(){try{localStorage.setItem('orarium-anchor',JSON.stringify(a
 
 function buildChips(){
  const opts=[['toate','Toate'],['planeta','Planete'],['sat','Sateliți'],['mic','Pitice și mici'],['hab','Aerostat']];
- $('chips').innerHTML=opts.map(o=>'<button class="chip'+(filter===o[0]?' on':'')+'" data-f="'+o[0]+'">'+T(o[1])+'</button>').join('');
+ $('chips').innerHTML=opts.map(o=>'<button class="chip'+(filter===o[0]?' on':'')+'" aria-pressed="'+(filter===o[0])+'" data-f="'+o[0]+'">'+T(o[1])+'</button>').join('');
  $('chips').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{filter=bt.dataset.f;buildChips();buildBoard();tickBoard()});
 }
 function buildBoard(){
@@ -6975,7 +6977,7 @@ function buildBoard(){
   h+='<h2>'+T(catName[c])+'</h2><div class="grid">'+list.map(b=>'<div class="card" data-id="'+b.id+'"><div class="nm"><span>'+nm(b)+'</span><i class="tag" data-tag="'+b.id+'"></i></div><div class="clk" data-clk="'+b.id+'">--:--:--</div><div class="sub"><span class="'+cls(b.rho)+'">ρ '+fmtRate(b.rho)+'</span><span>'+T('zi {0}',fmtDayLen(b))+'</span></div>'+(b.id==='terra'?'':'<div class="sub"><span class="mut">'+T('↔ dus-întors')+' <b data-rt="'+b.id+'"></b></span></div><div class="sub"><span class="mut">'+T('distanță')+' <b data-ds="'+b.id+'"></b></span></div>')+'</div>').join('')+'</div>';
  });
  $('board').innerHTML=h;
- $('board').querySelectorAll('.card').forEach(c=>c.onclick=()=>openDetail(c.dataset.id));
+ $('board').querySelectorAll('.card').forEach(c=>{c.onclick=()=>openDetail(c.dataset.id);c.setAttribute('role','button');c.tabIndex=0;c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(c.dataset.id)}}});
 }
 function tickBoard(){
  const ms=NOW();
@@ -7259,7 +7261,7 @@ function buildCol(){
  $('cpre').innerHTML=pre.map((p,i)=>'<button class="btn" data-p="'+i+'">'+T(p[0])+'</button>').join('');
  $('cpre').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{cw=pre[+bt.dataset.p][1].slice();buildCol()});
  const ops=[['toate','Toate'],['primar','Principale'],['cond','Condiționate'],['spec','Speculative'],['excl','Excluse']];
- $('cchips').innerHTML=ops.map(o=>'<button class="chip'+(cfilter===o[0]?' on':'')+'" data-f="'+o[0]+'">'+T(o[1])+'</button>').join('');
+ $('cchips').innerHTML=ops.map(o=>'<button class="chip'+(cfilter===o[0]?' on':'')+'" aria-pressed="'+(cfilter===o[0])+'" data-f="'+o[0]+'">'+T(o[1])+'</button>').join('');
  $('cchips').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{cfilter=bt.dataset.f;buildCol()});
  renderCol();
 }
@@ -7694,7 +7696,7 @@ function setLang(l){
 function show(v){
  curView=v;
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
  if(v==='scen')buildScen();
  if(v==='metoda')buildMoon();
  if(v==='col')buildCol();
@@ -7702,7 +7704,11 @@ function show(v){
  if(v==='link'){buildLink();fillPair();buildPair()}
  window.scrollTo(0,0);
 }
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('#tabs button').forEach(b=>{b.onclick=()=>show(b.dataset.v);b.setAttribute('role','tab');b.setAttribute('aria-controls','v-'+b.dataset.v);b.id='tab-'+b.dataset.v;const pn=$('v-'+b.dataset.v);if(pn){pn.setAttribute('role','tabpanel');pn.setAttribute('aria-labelledby',b.id)}});
+$('tabs').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('#tabs button')],i=bs.indexOf(document.activeElement);if(i<0)return;let j=-1;
+ if(e.key==='ArrowRight')j=(i+1)%bs.length;else if(e.key==='ArrowLeft')j=(i-1+bs.length)%bs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=bs.length-1;
+ if(j<0)return;e.preventDefault();show(bs[j].dataset.v);bs[j].focus()});
+show(curView||'acum');
 captureStatic();
 $('lang-z').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
 $('lang-z').onchange=()=>setLang($('lang-z').value);

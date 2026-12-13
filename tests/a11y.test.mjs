@@ -1,0 +1,25 @@
+// ORARIUM — a11y: tab ARIA + săgeți, carduri accesibile de la tastatură, chips aria-pressed. Rulare: node tests/a11y.test.mjs
+import {createRequire} from 'module';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const require = createRequire(process.env.PW_ROOT || import.meta.url);
+const {chromium} = require('playwright');
+const APP = 'file://' + path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'index.html');
+let fail = 0; const ok = (c, n) => { if (!c) fail++; console.log((c ? '  ok   ' : '  FAIL ') + n); };
+const b = await chromium.launch({args: ['--no-sandbox']});
+const p = await b.newPage(); await p.goto(APP);
+ok(await p.$eval('#tabs', e => e.getAttribute('role')) === 'tablist', 'tablist');
+ok(await p.$$eval('#tabs button', bs => bs.every(x => x.getAttribute('role') === 'tab' && x.hasAttribute('aria-selected'))), 'tabs have role+aria-selected');
+await p.focus('#tabs button[data-v=acum]'); await p.keyboard.press('ArrowRight');
+ok(await p.$eval('#v-metoda', e => e.classList.contains('on')), 'ArrowRight selects next tab');
+ok(await p.evaluate(() => document.activeElement.dataset.v) === 'metoda', 'focus follows');
+await p.keyboard.press('End');
+ok(await p.evaluate(() => document.activeElement.dataset.v) === 'scen', 'End -> last');
+await p.keyboard.press('Home'); await p.keyboard.press('Home');
+ok(await p.$eval('#v-acum', e => e.classList.contains('on')), 'Home -> first');
+ok(await p.$eval('#tabs button[data-v=conv]', e => e.tabIndex) === -1, 'roving tabindex');
+ok(await p.$eval('#board .card', e => e.tabIndex === 0 && e.getAttribute('role') === 'button'), 'card focusable');
+await p.focus('#board .card'); await p.keyboard.press('Enter');
+ok(await p.evaluate(() => !!document.querySelector('dialog[open], .fff-dlg[open], #detail:not([hidden]), .modal.on, .sheet.on, [id*=det]')), 'Enter opens detail (heuristic)');
+ok(await p.$eval('#chips button.on', e => e.getAttribute('aria-pressed')) === 'true', 'chip aria-pressed');
+await b.close(); process.exit(fail ? 1 : 0);
