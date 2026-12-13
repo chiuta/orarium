@@ -20,8 +20,8 @@
     "orarium.lang",
     "orarium.ref"
   ],
-  "sizeBytes": 1351893,
-  "sha256": "2aae8793bdb86f27854e22780ba39b706e0fbafb5d8436ce26e5268bffb51999",
+  "sizeBytes": 1353515,
+  "sha256": "7d8fb7a9de62d5e43af5254c6d3af8a934921993837fd26c16cfe384bd7b4b13",
   "csp": {
     "present": true,
     "directives": {
@@ -75,7 +75,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
