@@ -20,8 +20,8 @@
     "orarium.lang",
     "orarium.ref"
   ],
-  "sizeBytes": 1353515,
-  "sha256": "7d8fb7a9de62d5e43af5254c6d3af8a934921993837fd26c16cfe384bd7b4b13",
+  "sizeBytes": 1384632,
+  "sha256": "290e6800e5e53c5aeeccd7da139511ada6889ce1411e71a685a73a4b75da7339",
   "csp": {
     "present": true,
     "directives": {
@@ -66,6 +66,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -86,6 +87,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -94,5 +96,16 @@
       "bridge"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 51,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
