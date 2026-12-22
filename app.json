@@ -20,13 +20,13 @@
     "orarium.lang",
     "orarium.ref"
   ],
-  "sizeBytes": 1386247,
-  "sha256": "8bcbf29d373fbac88efe79692c256f2fe243e4a7ada2497422b10bbb6014b646",
+  "sizeBytes": 1388685,
+  "sha256": "dd69f42a888f7efd6caadb36d222cd8de97045716cff5f8c200410dca201787d",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×10",
+      "script-src": "sha256×11",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data: blob:",
       "worker-src": "'self' blob:",
